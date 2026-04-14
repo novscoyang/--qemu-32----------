@@ -1,0 +1,14 @@
+#IncludeRegexLine: ^[ 	]*[#%][ 	]*(include|import)[ 	]*[<"]([^">]+)([">])
+
+#IncludeRegexScan: ^.*$
+
+#IncludeRegexComplain: ^$
+
+#IncludeRegexTransform: 
+
+/home/ubuntu/workspace/start/start/source/boot/boot.h
+
+/home/ubuntu/workspace/start/start/source/boot/start.S
+boot.h
+/home/ubuntu/workspace/start/start/source/boot/boot.h
+

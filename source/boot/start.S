@@ -10,11 +10,37 @@
  */
 	#include "boot.h"
 
-  	// 16位代码，务必加上
+  	// 16位代码,务必加上
   	.code16
  	.text
 	.global _start
-_start:
+	.extern boot_entry
+_start://0x7c00
+	// 引导程序初始化
+	mov $0, %ax
+	mov %ax, %ds
+	mov %ax, %ss
+	mov %ax, %es
+	mov %ax, %fs
+	mov %ax, %gs
+
+
+
+	mov $_start , %esp
+	//显示字符 INT10
+	mov $0xe, %ah
+	mov $'A', %al
+	int $0x10
+read_loader:
+	// 读取loader到内存0x8000处
+	mov $0x8000, %bx
+	mov $0x2, %ah
+	mov $0x2, %cx	//扇区
+	mov $64 , %al
+	mov $0x0080 ,%dx
+	int $0x13
+	jc read_loader	//如果读取失败则重试
+	jmp boot_entry
 	jmp .
 	
 	// 引导结束段
